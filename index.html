@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>~LATEX LIVE PREVIEW~ v2.0</title>
+    
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <style>
+        body {
+            background-color: #C0C0C0;
+            color: #000000;
+            font-family: "Times New Roman", Times, serif;
+            margin: 0;
+            padding: 10px;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1 { text-align: center; font-size: 1.5em; text-decoration: underline; margin: 5px 0; }
+
+        /* THE MAGIC BIT: Responsive Layout */
+        .container {
+            display: flex;
+            flex: 1;
+            gap: 10px;
+            flex-direction: column; /* Default: Stacked for Mobile */
+            min-height: 0; 
+        }
+
+        /* Desktop Mode: Side-by-Side */
+        @media (min-width: 800px) {
+            .container {
+                flex-direction: row; /* Horizontal on Large Screens */
+            }
+        }
+
+        .window {
+            background-color: #808080;
+            border: 4px ridge #FFFFFF;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            flex: 1; /* Equal sizing */
+            min-height: 0;
+        }
+
+        label {
+            font-weight: bold;
+            color: #000080;
+            margin-bottom: 5px;
+            font-size: 0.8em;
+        }
+
+        textarea {
+            flex: 1;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 16px;
+            border: 2px inset #FFFFFF;
+            background-color: #FFFFFF;
+            padding: 8px;
+            outline: none;
+        }
+
+        #preview {
+            flex: 1;
+            background-color: #FFFFFF;
+            border: 2px inset #FFFFFF;
+            padding: 10px;
+            overflow-y: auto;
+            font-size: 1.1rem;
+        }
+
+        footer { text-align: center; font-size: 0.7em; padding: 10px; }
+    </style>
+</head>
+<body>
+
+    <h1>LaTeX Web-Editor 1996</h1>
+
+    <div class="container">
+        <div class="window">
+            <label>SOURCE CODE:</label>
+            <textarea id="input" spellcheck="false"></textarea>
+        </div>
+        
+        <div class="window">
+            <label>LIVE OUTPUT:</label>
+            <div id="preview"></div>
+        </div>
+    </div>
+
+    <footer>
+        <marquee scrollamount="3">Welcome to the LaTeX Zone... Best viewed in Netscape Navigator...</marquee>
+    </footer>
+
+    <script>
+        const input = document.getElementById('input');
+        const preview = document.getElementById('preview');
+
+        input.value = "Type here!\n\n$$ \\sum_{n=1}^{\\infty} \\frac{1}{n^2} = \\frac{\\pi^2}{6} $$";
+
+        function updatePreview() {
+            preview.innerHTML = input.value.replace(/\n/g, '<br>');
+            MathJax.typesetPromise([preview]).catch((err) => console.log(err.message));
+        }
+
+        input.addEventListener('input', updatePreview);
+        window.onload = updatePreview;
+    </script>
+
+</body>
+</html>
+
